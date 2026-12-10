@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.componentkit"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.componentkit"
