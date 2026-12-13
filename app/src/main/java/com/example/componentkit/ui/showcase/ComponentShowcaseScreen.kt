@@ -25,6 +25,7 @@ import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
+import com.example.componentkit.ui.components.KitRatingBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -32,6 +33,7 @@ fun ComponentShowcaseScreen(
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var rating by rememberSaveable { mutableStateOf(0) }
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
@@ -79,6 +81,11 @@ fun ComponentShowcaseScreen(
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
             }
+
+            KitRatingBar(
+                rating = rating,
+                onRatingChange = { rating = it }
+            )
         }
     }
 }
