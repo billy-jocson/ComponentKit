@@ -67,11 +67,7 @@ fun ComponentShowcaseScreen(
                 KitButton("Next status", onClick = {
                     status = Status.entries[(status.ordinal + 1) % Status.entries.size]
                 })
-                KitButton(
-                    "Reset",
-                    onClick = { status = Status.Pending },
-                    style = KitButtonStyle.Outlined
-                )
+                KitButton("Reset", onClick = { status = Status.Pending }, style = KitButtonStyle.Outlined)
             }
 
             KitCard(
